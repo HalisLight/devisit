@@ -31,7 +31,12 @@ $get = static function (string $key, $default = null) use ($env) {
 return [
     'app_env'   => $get('APP_ENV', 'local'),
     'app_debug' => filter_var($get('APP_DEBUG', 'false'), FILTER_VALIDATE_BOOLEAN),
-    'app_url'   => rtrim((string) $get('APP_URL', 'http://localhost:8000'), '/'),
+    // Empty APP_URL: use the address the site is being visited at (handy on a temporary
+    // host address before the domain moves). Set it to https://www.devisit.de once live.
+    'app_url'   => rtrim((string) ($get('APP_URL', '') ?: (PHP_SAPI === 'cli' || empty($_SERVER['HTTP_HOST'])
+        ? 'http://localhost:8000'
+        : ((($_SERVER['HTTPS'] ?? '') !== '' && ($_SERVER['HTTPS'] ?? '') !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' ? 'https' : 'http')
+            . '://' . preg_replace('/[^A-Za-z0-9.\-:]/', '', (string) $_SERVER['HTTP_HOST']))), '/'),
     'app_key'   => $get('APP_KEY', ''),
 
     'db' => [
