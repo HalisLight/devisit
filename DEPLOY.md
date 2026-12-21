@@ -4,7 +4,20 @@ Die Website ist ein schlankes PHP-CMS (PHP 8.1+, keine Abhängigkeiten, kein Bui
 Die `.htaccess` im Hauptordner leitet jede Anfrage nach `public/`: Code, Datenbank,
 `.env` und `storage/` sind von außen nie erreichbar.
 
-## 1. Dateien auf den Server
+## Updates (aktuelle Einrichtung)
+
+`public_html` auf Hostinger ist ein Git-Checkout von `main`. `.env` und
+`database/devisit.sqlite` liegen dort, sind aber von Git ausgenommen und bleiben bei Updates erhalten.
+
+```
+git push origin main
+ssh devisit 'cd domains/<website>/public_html && git pull --ff-only'
+```
+
+SSH-Zugang: Schlüssel `~/.ssh/devisit_hostinger`, Alias `devisit` in `~/.ssh/config`
+(Port 65002). Hostinger: hPanel → Erweitert → SSH-Zugang → SSH keys.
+
+## 1. Dateien auf den Server (Ersteinrichtung)
 
 **Mit Git (empfohlen):** hPanel → Websites → Erweitert → **Git**
 
