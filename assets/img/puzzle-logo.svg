@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <!-- DeVisIT-Scheibe für das Schiebepuzzle: 3×3 Felder à 100 Einheiten -->
+  <path d="M150 14 A136 136 0 0 0 150 286 Z" fill="#000"/>
+  <path d="M150 14 A136 136 0 0 1 150 286 Z" fill="#f09200"/>
+  <rect x="176" y="60" width="20" height="20" fill="#000">
+    <animate attributeName="height" values="20;2;20" keyTimes="0;0.5;1" dur="0.28s" begin="2s;blink.end+5.5s" id="blink"/>
+    <animate attributeName="y" values="60;69;60" keyTimes="0;0.5;1" dur="0.28s" begin="blink.begin"/>
+  </rect>
+</svg>
