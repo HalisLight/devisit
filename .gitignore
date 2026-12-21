@@ -1,9 +1,20 @@
-node_modules/
-.next/
-out/
-*.tsbuildinfo
-next-env.d.ts
-.env
-.env*.local
-npm-debug.log*
+/.env
+/database/*.sqlite
+/database/*.sqlite-journal
+/database/backups/
+/database/hostinger_export.sql
+/database/*.sql.bak
+/storage/cache/*
+/storage/logs/*
+!/storage/cache/.gitkeep
+!/storage/logs/.gitkeep
+/public/uploads/*
+!/public/uploads/.gitkeep
 .DS_Store
+Thumbs.db
+
+# editorial assistant runtime data (geo lookup, locks, run stamps)
+storage/assistant/
+
+# server-side backups of .env
+.env.bak*

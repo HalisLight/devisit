@@ -145,6 +145,37 @@ p { margin: 0 0 1em; max-width: 62ch; }
 
 .brand img { width: 100%; }
 
+/* Das Auge im Logo zwinkert ab und zu: zwei orange Lider legen sich von oben und unten
+   über das schwarze Kästchen (im Bild 71–76 × 25–30 px von 226 × 100). */
+.brand-eyelid {
+  position: absolute;
+  left: 30.9%;
+  top: 24%;
+  width: 3.6%;
+  height: 8%;
+  pointer-events: none;
+}
+
+.brand-eyelid::before,
+.brand-eyelid::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 51%;
+  background: #f09200;
+  transform: scaleY(0);
+  animation: logo-blink 6s ease-in-out 2s infinite;
+}
+
+.brand-eyelid::before { top: 0; transform-origin: top; }
+.brand-eyelid::after { bottom: 0; transform-origin: bottom; }
+
+@keyframes logo-blink {
+  0%, 95%, 100% { transform: scaleY(0); }
+  97.5%         { transform: scaleY(1); }
+}
+
 /* Slogan unter dem Schriftzug „evisit“ (beginnt bei 47 % der Bildbreite) */
 .brand-slogan {
   position: absolute;
@@ -607,33 +638,71 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .duo-card h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin-bottom: 10px; position: relative; }
 .duo-card p { color: var(--steel); margin: 0; position: relative; }
 
-.beam { transform-origin: 160px 118px; animation: beam-sweep 6s ease-in-out infinite alternate; }
+/* Leuchtfeuer: eine volle Drehung um die senkrechte Turmachse, immer in dieselbe Richtung.
+   scaleX folgt grob cos(Winkel): 1 = rechts, 0 = zum Betrachter bzw. weg, -1 = links.
+   Vordere Hälfte (rechts -> Betrachter -> links): Kegel vor dem Turm, wird zum Betrachter hin breiter.
+   Hintere Hälfte (links -> hinten -> rechts): Kegel hinter dem Turm, schmaler und gedämpft. */
+.beam { transform-origin: 160px 118px; }
+.beam-front { animation: beam-front 8s infinite; }
+.beam-back { animation: beam-back 8s infinite; }
 
-@keyframes beam-sweep {
-  from { transform: rotate(-18deg); }
-  to { transform: rotate(18deg); }
+@keyframes beam-front {
+  0%     { transform: scale(1, 1);    opacity: 1; animation-timing-function: ease-in; }
+  25%    { transform: scale(0, 1.8);  opacity: 1; animation-timing-function: ease-out; }
+  50%    { transform: scale(-1, 1);   opacity: 1; }
+  50.01% { transform: scale(-1, 1);   opacity: 0; }
+  99.99% { transform: scale(1, 1);    opacity: 0; }
+  100%   { transform: scale(1, 1);    opacity: 1; }
 }
 
-.wake path {
+@keyframes beam-back {
+  0%     { transform: scale(1, 1);    opacity: 0; }
+  49.99% { transform: scale(-1, 1);   opacity: 0; }
+  50%    { transform: scale(-1, 1);   opacity: 1;    animation-timing-function: ease-in; }
+  75%    { transform: scale(0, 0.45); opacity: 0.25; animation-timing-function: ease-out; }
+  100%   { transform: scale(1, 1);    opacity: 1; }
+}
+
+.flash { transform-origin: 160px 119px; opacity: 0; animation: beam-flash 8s infinite; }
+
+@keyframes beam-flash {
+  0%, 16%   { opacity: 0; transform: scale(0.4); }
+  25%       { opacity: 1; transform: scale(1.1); }
+  34%, 100% { opacity: 0; transform: scale(0.4); }
+}
+
+/* Wasser: gestrichelte Linien in Perspektive, die Striche wandern von links nach rechts */
+.water path {
   fill: none;
   stroke: var(--navy-500);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-dasharray: 14 12;
-  animation: wake-run 1.4s linear infinite;
+  animation: water-run 1.4s linear infinite;
 }
 
-.wake path:nth-child(2) { stroke: var(--orange); animation-duration: 1.1s; }
-.wake path:nth-child(3) { opacity: 0.5; animation-duration: 1.8s; }
+.water path:nth-child(2) { stroke: var(--orange); animation-duration: 1.1s; }
+.water path:nth-child(3) { stroke: var(--navy-300); stroke-width: 2.5; animation-duration: 1.8s; }
 
-@keyframes wake-run {
-  to { stroke-dashoffset: 52; }
+@keyframes water-run { to { stroke-dashoffset: -52; } }
+
+/* Das Boot tanzt auf den Wellen */
+.boat { transform-origin: 163px 142px; animation: boat-dance 2.4s ease-in-out infinite; }
+
+/* Das Auge im mittleren Turmfeld blinzelt ab und zu wie das Auge im Logo */
+.tower-eye { transform-origin: 163px 165px; animation: boat-blink 6s ease-in-out 1.5s infinite; }
+
+/* Das Bullauge blinzelt ab und zu wie das Auge im Logo */
+.boat-eye { transform-origin: 160px 118px; animation: boat-blink 4.5s ease-in-out infinite; }
+
+@keyframes boat-blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  93%, 94%      { transform: scaleY(0.08); }
 }
 
-.boat { animation: boat 1.4s ease-in-out infinite alternate; }
-
-@keyframes boat {
-  to { transform: translateY(-3px); }
+@keyframes boat-dance {
+  0%, 100% { transform: translateY(0) rotate(-2.5deg); }
+  50%      { transform: translateY(-4px) rotate(2.5deg); }
 }
 
 @media (max-width: 760px) {
@@ -1012,7 +1081,13 @@ p { margin: 0 0 1em; max-width: 62ch; }
   .bob,
   .boat,
   .beam,
-  .wake path { animation: none; }
+  .flash,
+  .water path,
+  .boat-eye,
+  .tower-eye,
+  .brand-eyelid::before,
+  .brand-eyelid::after { animation: none; }
+  .beam-back { opacity: 0; }
   .ptile,
   .pcard { transition: none; }
 }

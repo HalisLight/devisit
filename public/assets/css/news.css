@@ -1,0 +1,159 @@
+/* ==========================================================================
+   DeVisIT – Aktuelles (News): list, article, author page, home section.
+   Builds on style.css (colours, fonts, .btn, .section, .page-hero, .prose).
+   ========================================================================== */
+
+/* Page header without the puzzle column */
+.page-hero-text > .wrap { grid-template-columns: minmax(0, 1fr); }
+.page-hero-text h1 { max-width: 24ch; }
+.page-hero-text .lead { max-width: 62ch; }
+
+.news-meta { margin: 18px 0 0; color: var(--navy-300); font-size: 0.95rem; }
+.news-meta a { color: var(--white); text-underline-offset: 3px; }
+.news-meta a:hover { color: var(--orange-hi); }
+
+/* Ghost button for light backgrounds */
+.btn-ghost { border-color: var(--line); color: var(--ink); background: var(--white); }
+.btn-ghost:hover { border-color: var(--ink); }
+
+/* ---------- Cards ---------- */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.news-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.section-paper .news-card { border-color: transparent; }
+
+.news-card:hover {
+  border-color: var(--orange);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(10, 29, 49, 0.08);
+}
+
+.news-card h3 { margin: 0; font-size: 1.2rem; line-height: 1.3; }
+.news-card h3 a { text-decoration: none; }
+/* The whole card is clickable through the title link */
+.news-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.news-card p { margin: 0; color: var(--steel); }
+
+.news-card-img {
+  width: calc(100% + 52px);
+  max-width: none;
+  margin: -26px -26px 6px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.news-pill {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--navy-700);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.section-paper .news-pill { background: #e6ebf1; }
+
+.news-card .news-card-meta { margin-top: auto; padding-top: 8px; font-size: 0.85rem; color: var(--navy-500); }
+
+.news-more { margin-top: clamp(28px, 4vw, 40px); }
+.news-empty { color: var(--steel); font-size: 1.1rem; }
+
+@media (max-width: 980px) {
+  .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .news-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Pager ---------- */
+.pager { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+.pager .btn { padding: 10px 18px; }
+.load-more { margin-top: 40px; }
+
+/* ---------- Article ---------- */
+.news-article .wrap { max-width: calc(78ch + 2 * var(--gutter)); }
+
+.news-hero-img {
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.news-body { max-width: none; font-size: 1.1rem; }
+/* Article blocks bring their own section/wrap: inside the article they must not add spacing again. */
+.news-body > .section { padding: 0; background: none; }
+.news-body > .section + .section { margin-top: 1.2em; }
+.news-body > .section > .wrap { max-width: none; padding: 0; margin: 0; }
+.news-body p { margin: 0 0 1.1em; }
+.news-body ol { padding-left: 1.4em; margin: 0 0 1em; }
+.news-body blockquote {
+  margin: 1.6em 0;
+  padding: 4px 0 4px 22px;
+  border-left: 4px solid var(--orange);
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.news-body blockquote p:last-child { margin-bottom: 0; }
+
+.news-tags { margin-top: 36px; }
+.news-tags span { display: block; padding: 7px 14px; border-radius: 999px; background: var(--paper); font-size: 0.9rem; font-weight: 600; }
+
+.news-author {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-top: 48px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.news-author img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; background: var(--paper); }
+.news-author p { margin: 0; color: var(--steel); }
+.news-author .news-author-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--orange-lo); }
+.news-author .news-author-name { font-size: 1.15rem; font-weight: 700; color: var(--ink); }
+.news-author a { text-decoration: none; }
+
+/* ---------- Author page ---------- */
+.news-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+
+.news-profile img { width: 100%; height: auto; border-radius: var(--radius); background: var(--paper); }
+
+@media (max-width: 760px) {
+  .news-profile { grid-template-columns: minmax(0, 1fr); }
+  .news-profile img { max-width: 260px; }
+}
+
+/* ---------- Preview notice (logged-in admins) ---------- */
+.preview-note {
+  padding: 10px var(--gutter);
+  background: var(--orange-hi);
+  color: var(--black);
+  font-weight: 700;
+  text-align: center;
+}

@@ -1,0 +1,22 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Premium Web Hosting doesn't allow changing the document root, so every
+  # request is routed into /public here instead — nothing else in this
+  # directory (app/, admin/, config/, database/, routes/, storage/,
+  # templates/, bootstrap.php, .env) is ever reachable via a URL, because no
+  # rule below ever serves anything outside /public.
+  RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -f [OR]
+  RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -d
+  RewriteRule ^(.*)$ public/$1 [L]
+
+  RewriteRule ^ public/index.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+Options -Indexes
